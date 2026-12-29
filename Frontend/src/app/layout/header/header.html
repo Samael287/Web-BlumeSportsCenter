@@ -1,0 +1,32 @@
+<div class="nav-wrap">
+  <a class="brand" href="#inicio" aria-label="Blume Sports Center, inicio"
+    ><div class="bsc-logo"><img src="assets/bsc-logo.webp" alt="BSC" /></div>
+    <span>BLUME<span class="brand-small">SPORTS CENTER</span></span></a
+  ><button
+    type="button"
+    class="menu-toggle"
+    aria-label="Abrir menú de navegación"
+    [attr.aria-expanded]="menuOpen()"
+    (click)="menuOpen.set(!menuOpen())"
+  >
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="nav" [class.open]="menuOpen()" aria-label="Navegación principal">
+    <a (click)="menuOpen.set(false)" [class.current]="active() === 'inicio'" href="#inicio"
+      >Inicio</a
+    ><a (click)="menuOpen.set(false)" [class.current]="active() === 'fitness'" href="#fitness"
+      >Fitness</a
+    ><a
+      (click)="menuOpen.set(false)"
+      [class.current]="active() === 'nak-muay'"
+      href="#nak-muay"
+      class="nav-nak"
+      >Artes marciales</a
+    ><a (click)="menuOpen.set(false)" [class.current]="active() === 'horarios'" href="#horarios"
+      >Horarios</a
+    ><a (click)="menuOpen.set(false)" [class.current]="active() === 'equipo'" href="#equipo"
+      >Equipo</a
+    ><a (click)="menuOpen.set(false)" [class.current]="active() === 'sedes'" href="#sedes">Sedes</a>
+  </nav>
+  <a class="button small header-cta" href="#contacto">Empieza hoy</a>
+</div>

@@ -1,0 +1,58 @@
+import { Coach } from '../models/gym.models';
+
+export const COACHES: Coach[] = [
+  {
+    name: 'Laura Martín',
+    role: 'Fitness & fuerza',
+    desc: 'Acompañamiento técnico y entrenamiento de fuerza adaptado.',
+    initials: 'LM',
+    photo: 'coach-0.webp',
+    sites: ['bsc'],
+    type: 'fitness',
+  },
+  {
+    name: 'Álvaro Ruiz',
+    role: 'CrossTraining & funcional',
+    desc: 'Sesiones dinámicas y progresión paso a paso.',
+    initials: 'AR',
+    photo: 'coach-1.webp',
+    sites: ['bsc'],
+    type: 'fitness',
+  },
+  {
+    name: 'Marta López',
+    role: 'Yoga & Pilates',
+    desc: 'Movilidad, control corporal y bienestar.',
+    initials: 'ML',
+    photo: 'coach-2.webp',
+    sites: ['bsc'],
+    type: 'fitness',
+  },
+  {
+    name: 'David García',
+    role: 'Muay Thai & K-1',
+    desc: 'Técnica, tradición y preparación deportiva.',
+    initials: 'DG',
+    photo: 'coach-3.webp',
+    sites: ['bsc', 'top'],
+    type: 'combat',
+  },
+  {
+    name: 'Sergio Navarro',
+    role: 'Boxeo & MMA',
+    desc: 'Fundamentos, coordinación y trabajo técnico.',
+    initials: 'SN',
+    photo: 'coach-4.webp',
+    sites: ['bsc', 'top'],
+    type: 'combat',
+  },
+  {
+    name: 'Iván Torres',
+    role: 'Jiu-jitsu',
+    desc: 'Posicionamiento, control y estrategia.',
+    initials: 'IT',
+    photo: 'coach-5.webp',
+    sites: ['bsc', 'top'],
+    type: 'combat',
+  },
+];

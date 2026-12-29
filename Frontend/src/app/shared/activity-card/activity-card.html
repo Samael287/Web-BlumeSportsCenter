@@ -1,0 +1,14 @@
+<div aria-hidden="true" [class]="photoClass(activity())"></div>
+<div [class]="combat() ? 'discipline-info' : 'activity-info'">
+  <span class="photo-badge">{{ activity().tag }}</span>
+  <h3>{{ activity().name }}</h3>
+  <p>{{ activity().desc }}</p>
+  <button
+    class="card-action"
+    [attr.data-combat]="combat() ? activity().image : null"
+    [attr.data-detail]="combat() ? null : activity().image"
+    (click)="open()"
+  >
+    {{ combat() ? "Conocer disciplina" : "Más información" }} <span aria-hidden="true">+</span>
+  </button>
+</div>

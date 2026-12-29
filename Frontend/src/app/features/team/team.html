@@ -1,0 +1,67 @@
+<div class="container">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow cyan"><span class="line"></span> NUESTRO EQUIPO</p>
+      <h2>PERSONAS QUE <em>TE IMPULSAN.</em></h2>
+    </div>
+    <p>Una atención cercana y una metodología adaptada a cada nivel de entrenamiento.</p>
+  </div>
+  <div class="team-site-switch" role="group" aria-label="Selecciona sede para ver los entrenadores">
+    <button
+      class="team-site"
+      data-team-site="bsc"
+      [class.active]="site() === 'bsc'"
+      [attr.aria-pressed]="site() === 'bsc'"
+      (click)="site.set('bsc')"
+    >
+      <span class="team-site-logos"
+        ><span class="site-logo site-logo-bsc" aria-hidden="true"
+          ><img src="assets/bsc-logo.webp" alt="" /></span
+        ><span class="site-logo site-logo-nak" aria-hidden="true"
+          ><img src="assets/nak-logo.webp" alt="" /></span></span
+      ><span><strong>Blume Sports Center</strong><small>Fitness · Nak Muay Club</small></span
+      ><span class="team-selection" aria-hidden="true"></span></button
+    ><button
+      class="team-site"
+      data-team-site="top"
+      [class.active]="site() === 'top'"
+      [attr.aria-pressed]="site() === 'top'"
+      (click)="site.set('top')"
+    >
+      <span class="team-site-logos"
+        ><span class="site-logo site-logo-nak" aria-hidden="true"
+          ><img src="assets/nak-logo.webp" alt="" /></span></span
+      ><span><strong>Nak Muay Top Team</strong><small>Artes marciales</small></span
+      ><span class="team-selection" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div id="team-grid" aria-live="polite">
+    @if (site() === "bsc") {
+      <section
+        appCoachGroup
+        class="coach-group fitness"
+        [title]="'Blume Sports Center'"
+        subtitle="Fitness y actividades dirigidas"
+        [members]="fitness()"
+      ></section>
+      <section
+        appCoachGroup
+        class="coach-group martial"
+        [title]="'Nak Muay Club'"
+        subtitle="Artes marciales en BSC"
+        [members]="combat()"
+      ></section>
+    } @else {
+      <section
+        appCoachGroup
+        class="coach-group martial"
+        [title]="'Nak Muay Top Team'"
+        subtitle="Artes marciales"
+        [members]="combat()"
+      ></section>
+    }
+  </div>
+  <p class="note team-note">
+    Nombres, perfiles y fotografías ilustrativas de ejemplo. Se sustituirán por el equipo real.
+  </p>
+</div>

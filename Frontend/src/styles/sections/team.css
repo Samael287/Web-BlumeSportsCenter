@@ -1,0 +1,414 @@
+/* Coach directory — one location at a time, organized by team. */
+.team-site-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.team-site {
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  text-align: left;
+  border: 1px solid #355265;
+  border-radius: 16px;
+  background: #142534;
+  color: #e4edf4;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.team-site:hover {
+  border-color: #72e7f6;
+  background: #1a3546;
+}
+.team-site.active {
+  border-color: #6addec;
+  background: linear-gradient(120deg, #1c3e50, #152a3a);
+  box-shadow: inset 0 0 0 1px #6addec36;
+}
+
+.team-site[data-team-site='top'].active,
+.team-site[data-team-site='top']:hover {
+  border-color: #e43b49;
+  background: linear-gradient(120deg, #40202a, #281d2a);
+}
+
+.team-site-logos {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.team-site strong {
+  display: block;
+  font:
+    700 19px/1.2 Space,
+    sans-serif;
+}
+
+.team-site small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: #a8becd;
+}
+
+.team-selection {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1px solid #547485;
+  margin-left: auto;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.team-site.active .team-selection {
+  border-color: #67e2f1;
+  background: #67e2f1;
+}
+
+.team-site.active .team-selection:after {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: #12313f;
+  border-radius: 50%;
+}
+
+.team-site[data-team-site='top'].active .team-selection {
+  background: #e43b49;
+  border-color: #e43b49;
+}
+
+.team-site[data-team-site='top'].active .team-selection:after {
+  background: #3e1521;
+}
+
+.coach-group {
+  margin: 0 0 38px;
+}
+.coach-group:last-child {
+  margin-bottom: 0;
+}
+
+.coach-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 16px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid #385260;
+}
+
+.coach-group-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.coach-group-title h3 {
+  margin: 0;
+  font:
+    700 27px/1.1 Space,
+    sans-serif;
+  letter-spacing: -0.7px;
+  color: #f4fbff;
+}
+
+.coach-group-accent {
+  height: 25px;
+  width: 4px;
+  background: var(--cyan);
+  border-radius: 4px;
+}
+.coach-group.martial .coach-group-accent {
+  background: var(--red);
+}
+
+.coach-group-head > span {
+  font-size: 14px;
+  color: #adc3d2;
+}
+.coach-group.martial .coach-group-head {
+  border-color: #663843;
+}
+
+.portrait-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.portrait-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #36566a;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #152a38;
+  min-width: 0;
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+
+.portrait-card:hover {
+  transform: translateY(-4px);
+  border-color: #69ddeb;
+}
+.portrait-card.combat {
+  display: flex;
+  min-height: 0;
+  background: #2c1a23;
+  border-color: #663b47;
+}
+.portrait-card.combat:hover {
+  border-color: #e43b49;
+}
+
+.coach-photo {
+  position: relative;
+  aspect-ratio: 1.14;
+  overflow: hidden;
+  background: #172b3b;
+}
+
+.coach-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.4s;
+}
+
+.portrait-card:hover .coach-photo img {
+  transform: scale(1.035);
+}
+
+.coach-photo:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #152a38b5, transparent 30%);
+  pointer-events: none;
+}
+
+.portrait-card.combat .coach-photo:after {
+  background: linear-gradient(0deg, #2c1a23a5, transparent 30%);
+}
+
+.coach-info {
+  padding: 21px 23px 24px;
+  flex: 1;
+}
+
+.coach-role {
+  display: block;
+  color: #83e9f8;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.portrait-card.combat .coach-role {
+  color: #ee6671;
+}
+
+.coach-info h3 {
+  font:
+    700 29px/1.1 Space,
+    sans-serif;
+  letter-spacing: -0.7px;
+  color: #f7fbff;
+  margin: 8px 0;
+}
+
+.coach-info p {
+  margin: 0;
+  color: #b9c9d4;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.team-note {
+  max-width: none;
+}
+
+@media (max-width: 850px) {
+  .site-switch .filter {
+    gap: 7px;
+    padding: 8px;
+    min-height: 60px;
+  }
+  .site-logo {
+    width: 34px;
+    height: 39px;
+  }
+  .site-logo-bsc img {
+    width: 75px;
+    left: -21px;
+    top: -10px;
+  }
+  .site-logo-nak img {
+    width: 71px;
+    left: -19px;
+    top: -17px;
+  }
+  .team-site {
+    gap: 10px;
+    padding: 13px;
+  }
+  .team-site strong {
+    font-size: 17px;
+  }
+  .team-site small {
+    font-size: 12px;
+  }
+  .team-site-logos {
+    gap: 3px;
+  }
+  .portrait-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .coach-info {
+    padding: 18px;
+  }
+  .coach-info h3 {
+    font-size: 25px;
+  }
+  .coach-group-title h3 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-switch .filter {
+    padding: 8px 12px;
+    min-height: 54px;
+  }
+  .schedule-toolbar {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .schedule-controls {
+    justify-content: end;
+  }
+  .schedule-toolbar h3 {
+    font-size: 17px;
+  }
+  .schedule-toolbar > div > span {
+    font-size: 12px;
+  }
+  .activity-filter-panel {
+    padding: 12px 10px;
+    margin-bottom: 12px;
+  }
+  .class-filters {
+    gap: 6px;
+  }
+  .activity-chip {
+    min-height: 39px;
+    padding: 8px 10px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .activity-filter-heading {
+    font-size: 13px;
+  }
+  .filter-hint {
+    font-size: 11px;
+  }
+  .team-site-switch {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+  .team-site {
+    min-height: 70px;
+  }
+  .team-site strong {
+    font-size: 18px;
+  }
+  .coach-group-head {
+    align-items: start;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .coach-group-title h3 {
+    font-size: 24px;
+  }
+  .coach-group-head > span {
+    font-size: 13px;
+  }
+  .portrait-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .portrait-card {
+    border-radius: 13px;
+  }
+  .coach-photo {
+    aspect-ratio: 0.87;
+  }
+  .coach-info {
+    padding: 14px 12px;
+  }
+  .coach-info h3 {
+    font-size: 20px;
+  }
+  .coach-role {
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+  .coach-info p {
+    font-size: 13px;
+  }
+  .coach-group {
+    margin-bottom: 27px;
+  }
+}
+
+@media (max-width: 360px) {
+  .portrait-grid {
+    grid-template-columns: 1fr;
+  }
+  .coach-photo {
+    aspect-ratio: 1.1;
+  }
+  .schedule-toolbar {
+    grid-template-columns: 1fr;
+  }
+  .schedule-controls {
+    justify-content: start;
+  }
+}
+
+.portrait-card,
+.portrait-card.combat {
+  align-items: stretch;
+}
+
+.coach-photo {
+  aspect-ratio: 1;
+}
+
+.coach-info {
+  width: 100%;
+}
+
+@media (max-width: 560px) {
+  .coach-photo {
+    aspect-ratio: 0.87;
+  }
+}

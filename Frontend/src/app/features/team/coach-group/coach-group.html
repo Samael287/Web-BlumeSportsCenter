@@ -1,0 +1,12 @@
+<div class="coach-group-head">
+  <div class="coach-group-title">
+    <span class="coach-group-accent"></span>
+    <h3>{{ title() }}</h3>
+  </div>
+  <span>{{ subtitle() }}</span>
+</div>
+<div class="team-grid portrait-grid">
+  @for (coach of members(); track coach.name) {
+    <article appCoachCard [coach]="coach" [class]="'portrait-card ' + coach.type"></article>
+  }
+</div>

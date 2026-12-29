@@ -1,0 +1,107 @@
+<div class="container contact-layout">
+  <div>
+    <p class="eyebrow cyan"><span class="line"></span> TU PRIMER PASO</p>
+    <h2>EMPIEZA <em>HOY.</em></h2>
+    <p>Cuéntanos qué te gustaría entrenar y encuentra tu lugar en BSC o Nak Muay.</p>
+    <div class="contact-note">
+      Prototipo informativo: todavía no hay un canal de recepción configurado. No se envían ni
+      guardan tus datos.
+    </div>
+  </div>
+  <form
+    id="contact-form"
+    [formGroup]="form"
+    ngNativeValidate
+    (ngSubmit)="prepare()"
+    (input)="resetPrepared()"
+  >
+    <label
+      >Nombre<input
+        #nameInput
+        name="nombre"
+        formControlName="nombre"
+        required
+        autocomplete="given-name"
+        placeholder="Tu nombre" /></label
+    ><label
+      >Correo electrónico<input
+        name="email"
+        formControlName="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="tu@email.com"
+    /></label>
+    <fieldset class="contact-sites" id="contact-site">
+      <legend>¿Dónde quieres entrenar?</legend>
+      <div class="contact-site-options">
+        <label class="contact-site-option"
+          ><input
+            type="radio"
+            name="sede"
+            formControlName="sede"
+            [value]="choices.shared"
+            [attr.value]="choices.shared"
+            required /><span class="contact-site-card"
+            ><span class="contact-site-logos" aria-hidden="true"
+              ><span class="site-logo site-logo-bsc"><img src="assets/bsc-logo.webp" alt="" /></span
+              ><span class="site-logo site-logo-nak"
+                ><img src="assets/nak-logo.webp" alt="" /></span></span
+            ><span class="contact-site-copy"
+              ><strong>{{ choices.shared }}</strong
+              ><small>Fitness y artes marciales · {{ sites.bsc.shortAddress }}</small></span
+            ><span class="contact-site-check" aria-hidden="true"></span></span
+        ></label>
+        <label class="contact-site-option combat-option"
+          ><input
+            type="radio"
+            name="sede"
+            formControlName="sede"
+            [value]="choices.top"
+            [attr.value]="choices.top"
+            required /><span class="contact-site-card"
+            ><span class="contact-site-logos" aria-hidden="true"
+              ><span class="site-logo site-logo-nak"
+                ><img src="assets/nak-logo.webp" alt="" /></span></span
+            ><span class="contact-site-copy"
+              ><strong>{{ choices.top }}</strong
+              ><small>Artes marciales · {{ sites.top.shortAddress }}</small></span
+            ><span class="contact-site-check" aria-hidden="true"></span></span
+        ></label>
+        <label class="contact-site-option"
+          ><input
+            type="radio"
+            name="sede"
+            formControlName="sede"
+            [value]="choices.guidance"
+            [attr.value]="choices.guidance"
+            required /><span class="contact-site-card"
+            ><span class="contact-help-symbol" aria-hidden="true">?</span
+            ><span class="contact-site-copy"
+              ><strong>{{ choices.guidance }}</strong
+              ><small>Ayudadme a elegir el mejor centro para mí</small></span
+            ><span class="contact-site-check" aria-hidden="true"></span></span
+        ></label>
+      </div>
+    </fieldset>
+    <label
+      >Actividad o consulta<textarea
+        name="mensaje"
+        formControlName="mensaje"
+        rows="3"
+        required
+        placeholder="Cuéntanos qué buscas..."
+      ></textarea></label
+    ><button class="button" type="submit">Preparar consulta</button>
+    <div id="form-status" role="status">{{ status() }}</div>
+    <button
+      id="copy-message"
+      type="button"
+      class="button outline"
+      [hidden]="!prepared()"
+      (click)="copy()"
+    >
+      Copiar consulta
+    </button>
+  </form>
+</div>

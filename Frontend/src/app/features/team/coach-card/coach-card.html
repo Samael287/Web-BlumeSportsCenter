@@ -1,0 +1,13 @@
+<div class="coach-photo">
+  <img
+    loading="lazy"
+    decoding="async"
+    [src]="'assets/' + coach().photo"
+    alt="Retrato ilustrativo de entrenador"
+  />
+</div>
+<div class="coach-info">
+  <span class="coach-role">{{ coach().role }}</span>
+  <h3>{{ coach().name }}</h3>
+  <p>{{ coach().desc }}</p>
+</div>

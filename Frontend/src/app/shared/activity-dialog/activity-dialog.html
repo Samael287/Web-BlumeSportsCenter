@@ -1,0 +1,53 @@
+<form method="dialog" class="dialog-close">
+  <button class="close" aria-label="Cerrar detalle">×</button>
+</form>
+<div id="detail-content">
+  @if (detail(); as request) {
+    <div [class]="'detail-visual ' + photoClass(request.activity)">
+      <div class="detail-visual-copy">
+        <span class="photo-badge">{{ combat() ? "NAK MUAY" : "BLUME SPORTS CENTER" }}</span>
+        <h2 id="detail-title">{{ request.activity.name }}</h2>
+        <p>{{ request.activity.tag }}</p>
+      </div>
+    </div>
+    <div class="detail-body">
+      <p class="detail-intro">{{ request.activity.desc }}</p>
+      <p>{{ request.activity.detail }}</p>
+      <div class="detail-attrs">
+        @for (attribute of attrs[request.activity.name] ?? []; track attribute) {
+          <span>{{ attribute }}</span>
+        }
+      </div>
+      @if (request.session; as session) {
+        <div class="detail-session">
+          <span>CLASE SELECCIONADA</span
+          ><strong>{{ days[session.day] }} · {{ session.time }}</strong>
+          <p>{{ session.coach }} · {{ session.level }}</p>
+          <small>{{ siteInfo[session.site].name }} · horario de ejemplo</small
+          ><small>{{ siteInfo[session.site].address }}</small>
+        </div>
+      } @else if (combat()) {
+        <label class="modal-sede"
+          >Elige tu sede<select id="detail-site" [value]="chosen()" (change)="changeSite($event)">
+            <option value="club">Nak Muay Club · BSC</option>
+            <option value="top">Nak Muay Top Team</option>
+          </select></label
+        >
+      }
+      <div class="detail-actions">
+        <button
+          class="button"
+          [class.red-button]="combat()"
+          id="detail-contact"
+          (click)="contact()"
+        >
+          {{ request.session ? "Me interesa esta clase" : "Quiero más información" }}</button
+        ><button class="button detail-secondary" id="detail-schedule" (click)="schedule()">
+          {{
+            request.activity.category === "sala" ? "Ver horario de sala" : "Ver horarios de clase"
+          }}
+        </button>
+      </div>
+    </div>
+  }
+</div>

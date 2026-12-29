@@ -1,0 +1,89 @@
+/* Nak Muay: complete artwork and a more faithful, saturated red identity. */
+:root {
+  --red: #ce1428;
+}
+
+.nak-logo {
+  width: 102px;
+  height: 116px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.nak-logo img {
+  width: 218px;
+  max-width: none;
+  left: -58px;
+  top: -53px;
+}
+
+.nak-brand {
+  gap: 16px;
+}
+
+.eyebrow.red,
+.quick-combat span,
+.discipline .card-action,
+.discipline .card-action span,
+.header nav .nav-nak:hover,
+.header nav .nav-nak.current,
+.location-nak .location-brand,
+.location-nak li:before,
+.team-card.combat p.role,
+.combat-dialog .detail-visual-copy > p:not(.eyebrow),
+.combat-dialog .detail-session > span {
+  color: #e43b49;
+}
+
+.discipline .photo-badge,
+.combat-dialog .detail-visual .photo-badge {
+  color: #e94d5a;
+  border-color: #c91b2b4f;
+}
+
+.discipline .card-action span {
+  background: #c91b2b25;
+  border-color: #c91b2b65;
+}
+
+.discipline .card-action:hover span {
+  background: #c7192a;
+  color: #fff;
+}
+
+.button.red-button {
+  background: #bd1324;
+  box-shadow: 0 6px 26px #bb172832;
+}
+
+.button.red-button:hover {
+  background: #d11a2b;
+  color: #fff;
+}
+
+.schedule-box.fighting .site-switch .filter.active,
+.schedule-box.fighting .day-tabs button.active {
+  background: #bd1324;
+  border-color: #bd1324;
+}
+
+.tone-red {
+  --tone: #e43b49;
+  --tint: #501c24;
+}
+
+@media (max-width: 560px) {
+  .nak-logo {
+    width: 91px;
+    height: 103px;
+  }
+  .nak-logo img {
+    width: 194px;
+    left: -52px;
+    top: -47px;
+  }
+  .nak-brand {
+    gap: 12px;
+  }
+}

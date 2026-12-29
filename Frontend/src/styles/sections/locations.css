@@ -1,0 +1,197 @@
+/* Location cues distinguish the shared BSC / Nak Muay Club venue from Top Team. */
+.site-switch .filter {
+  min-height: 91px;
+}
+
+.schedule-site-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.schedule-site-label strong {
+  font:
+    700 16px/1.2 Space,
+    sans-serif;
+}
+
+.schedule-site-label small {
+  font-size: 13px;
+  font-weight: 800;
+  color: #9eb8ca;
+}
+
+.site-context {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #9eb8ca;
+}
+
+.site-switch .filter.active .schedule-site-label small,
+.site-switch .filter.active .site-context {
+  color: #113743;
+}
+
+.schedule-box.fighting .site-switch .filter.active .schedule-site-label small,
+.schedule-box.fighting .site-switch .filter.active .site-context {
+  color: #fff2f3;
+}
+
+.schedule-location {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: #102633;
+  border: 1px solid #345365;
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin-top: 12px;
+  color: #b8cbdb;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.schedule-location strong {
+  color: #c3f5ff;
+  font-weight: 800;
+}
+
+.schedule-location #schedule-map-link {
+  margin-left: auto;
+  white-space: nowrap;
+  color: #7fe8f7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 800;
+  padding: 3px 0;
+}
+
+.schedule-location #schedule-map-link:hover {
+  color: white;
+}
+
+.location-pin {
+  position: relative;
+  width: 14px;
+  height: 17px;
+  border-radius: 10px 10px 10px 0;
+  transform: rotate(-45deg);
+  border: 2px solid #62e2ef;
+  flex-shrink: 0;
+  margin: 0 3px;
+}
+
+.location-pin:after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #62e2ef;
+  border-radius: 50%;
+}
+
+.schedule-box.fighting:has([data-site='top'].active) .schedule-location {
+  background: #301e29;
+  border-color: #663b47;
+}
+
+.schedule-box.fighting:has([data-site='top'].active) .schedule-location strong,
+.schedule-box.fighting:has([data-site='top'].active) #schedule-map-link {
+  color: #f18a95;
+}
+
+.schedule-box.fighting:has([data-site='top'].active) .location-pin,
+.schedule-box.fighting:has([data-site='top'].active) .location-pin:after {
+  border-color: #f18a95;
+}
+
+.location-address {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-left: 3px solid var(--cyan);
+  padding: 11px 14px;
+  margin: 17px 0 0;
+  background: #0b1c2970;
+  border-radius: 0 10px 10px 0;
+}
+
+.location-nak .location-address {
+  border-color: var(--red);
+  background: #20101a80;
+}
+
+.location-address > span {
+  font-size: 12px;
+  color: #adc3d2;
+  font-weight: 800;
+}
+
+.location-address strong {
+  font-size: 18px;
+  color: #f5fbff;
+  font-family: Space, sans-serif;
+  line-height: 1.3;
+}
+
+.location-address small {
+  font-size: 13px;
+  color: #a8becd;
+}
+
+.location-address a {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 6px;
+  align-self: start;
+}
+
+.location-nak .location-address a {
+  color: #eb737f;
+}
+
+@media (max-width: 850px) {
+  .site-switch .filter {
+    min-height: 86px;
+  }
+  .schedule-site-label strong {
+    font-size: 14px;
+  }
+  .schedule-site-label small {
+    font-size: 12px;
+  }
+  .site-context {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-switch .filter {
+    min-height: 77px;
+    gap: 12px;
+  }
+  .schedule-site-label strong {
+    font-size: 15px;
+  }
+  .site-context {
+    font-size: 11px;
+  }
+  .schedule-location {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 11px;
+    font-size: 13px;
+  }
+  .schedule-location #schedule-location-text {
+    flex: 1;
+    min-width: calc(100% - 33px);
+  }
+  .schedule-location #schedule-map-link {
+    margin-left: 27px;
+  }
+}

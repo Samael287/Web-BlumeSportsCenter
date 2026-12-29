@@ -1,0 +1,46 @@
+<div class="container">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow cyan"><span class="line"></span> DÓNDE ENTRENAR</p>
+      <h2>UN EQUIPO. <em>DOS SEDES.</em></h2>
+    </div>
+    <p>
+      Nak Muay Club forma parte de Blume Sports Center. Nak Muay Top Team amplía nuestra comunidad
+      de artes marciales en una segunda sede.
+    </p>
+  </div>
+  <div class="locations">
+    <article class="location location-bsc">
+      <div class="location-brand">BSC <span>×</span> NAK MUAY CLUB</div>
+      <h3>Blume Sports Center</h3>
+      <p>Fitness, cardio, actividades dirigidas y Nak Muay Club.</p>
+      <ul>
+        <li>Sala fitness y cardio</li>
+        <li>Clases dirigidas</li>
+        <li>Artes marciales · Nak Muay Club</li>
+      </ul>
+      <div class="location-address">
+        <span>Ubicación de ambas áreas</span><strong>{{ sites.bsc.fullAddress }}</strong
+        ><small>{{ sites.bsc.locality }}</small
+        ><a target="_blank" rel="noopener noreferrer" [href]="mapLink('bsc')">Cómo llegar</a>
+      </div>
+      <button class="button" (click)="contact('bsc')">Me interesa esta sede</button>
+    </article>
+    <article class="location location-nak">
+      <div class="location-brand">NAK MUAY TOP TEAM</div>
+      <h3>Nak Muay Top Team</h3>
+      <p>Segunda sede centrada en los deportes de combate.</p>
+      <ul>
+        <li>Muay Thai y técnica de combate</li>
+        <li>Entrenamiento para diferentes niveles</li>
+        <li>Comunidad Nak Muay</li>
+      </ul>
+      <div class="location-address">
+        <span>Segunda sede · Polígono Canastell</span><strong>{{ sites.top.fullAddress }}</strong
+        ><small>{{ sites.top.locality }}</small
+        ><a target="_blank" rel="noopener noreferrer" [href]="mapLink('top')">Cómo llegar</a>
+      </div>
+      <button class="button red-button" (click)="contact('top')">Me interesa esta sede</button>
+    </article>
+  </div>
+</div>

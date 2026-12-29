@@ -1,0 +1,30 @@
+<div class="container">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow cyan"><span class="line"></span> EL GIMNASIO</p>
+      <h2>ENTRENA <em>A TU MANERA.</em></h2>
+    </div>
+    <p>
+      Encuentra el espacio y la actividad que encajan contigo. Desde tu primer día hasta tu
+      siguiente reto.
+    </p>
+  </div>
+  <div class="filter-row" role="group" aria-label="Filtrar actividades de gimnasio">
+    @for (option of filters; track option.id) {
+      <button
+        class="filter"
+        [class.active]="filter() === option.id"
+        [attr.aria-pressed]="filter() === option.id"
+        [attr.data-fitness]="option.id"
+        (click)="filter.set(option.id)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+  <div class="activity-grid" id="fitness-grid">
+    @for (item of activities(); track item.name) {
+      <article appActivityCard [activity]="item" class="activity-card"></article>
+    }
+  </div>
+</div>

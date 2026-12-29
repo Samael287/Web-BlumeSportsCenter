@@ -1,0 +1,19 @@
+<div class="container">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow red"><span class="line"></span> NAK MUAY</p>
+      <h2>ELIGE TU <em>DISCIPLINA.</em></h2>
+    </div>
+    <p>Aprende desde cero, mejora tu técnica o prepárate para nuevos retos. Tú marcas el ritmo.</p>
+  </div>
+  <div id="combat-grid" class="combat-grid">
+    @for (item of activities; track item.name) {
+      <article
+        appActivityCard
+        [activity]="item"
+        class="discipline"
+        [class.discipline-main]="item.main"
+      ></article>
+    }
+  </div>
+</div>

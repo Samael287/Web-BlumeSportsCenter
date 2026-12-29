@@ -1,0 +1,195 @@
+<div class="container">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow cyan"><span class="line"></span> PLANIFICA TU SEMANA</p>
+      <h2>ENCUENTRA <em>TU HORA.</em></h2>
+    </div>
+    <p>Consulta las clases y organiza tu semana de entrenamiento.</p>
+  </div>
+  <div class="schedule-box" [class.fighting]="site() !== 'bsc'">
+    <div class="schedule-top">
+      <div class="filter-row site-switch" role="group" aria-label="Selecciona sede">
+        @for (location of sites; track location.id) {
+          <button
+            class="filter"
+            [class.active]="site() === location.id"
+            [attr.data-site]="location.id"
+            [attr.aria-pressed]="site() === location.id"
+            (click)="selectSite(location.id)"
+          >
+            <span [class]="'site-logo site-logo-' + location.logo" aria-hidden="true"
+              ><img [src]="'assets/' + location.logo + '-logo.webp'" alt="" /></span
+            ><span class="schedule-site-label"
+              ><strong>{{ location.name }}</strong
+              ><small>{{ location.shortAddress }}</small
+              ><span class="site-context">{{ location.context }}</span></span
+            >
+          </button>
+        }
+      </div>
+      <div class="schedule-location">
+        <span class="location-pin" aria-hidden="true"></span
+        ><span id="schedule-location-text"
+          ><strong>{{
+            site() === "top" ? "Sede independiente" : "BSC y Nak Muay Club comparten instalaciones"
+          }}</strong>
+          · {{ selectedSite().address }}</span
+        ><a id="schedule-map-link" [href]="mapUrl()" target="_blank" rel="noopener noreferrer"
+          >Cómo llegar</a
+        >
+      </div>
+    </div>
+    <div class="schedule-toolbar">
+      <div>
+        <h3>Tu semana de entrenamiento</h3>
+        <span id="schedule-caption">{{ caption() }}</span>
+      </div>
+      <div class="schedule-controls">
+        <div class="view-toggle" role="group" aria-label="Vista de horarios">
+          <button
+            data-view="week"
+            [class.active]="view() === 'week'"
+            [attr.aria-pressed]="view() === 'week'"
+            (click)="view.set('week')"
+          >
+            Semana</button
+          ><button
+            data-view="day"
+            [class.active]="view() === 'day'"
+            [attr.aria-pressed]="view() === 'day'"
+            (click)="view.set('day')"
+          >
+            Día
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="activity-filter-panel">
+      <div class="activity-filter-heading">
+        <span>Actividades</span><span class="filter-hint">Elige una o varias</span>
+      </div>
+      <div
+        id="class-filter"
+        class="class-filters"
+        role="group"
+        aria-label="Filtrar horario por actividad"
+      >
+        <button
+          class="activity-chip chip-all"
+          data-filter="all"
+          [class.selected]="selected().size === 0"
+          [attr.aria-pressed]="selected().size === 0"
+          (click)="toggleActivity('all')"
+        >
+          <span class="chip-indicator" aria-hidden="true">{{
+            selected().size === 0 ? "✓" : ""
+          }}</span
+          >Todas
+        </button>
+        @for (activity of activities(); track activity) {
+          <button
+            [class]="'activity-chip tone-' + colors[activity]"
+            [class.selected]="selected().has(activity)"
+            [attr.data-filter]="activity"
+            [attr.aria-pressed]="selected().has(activity)"
+            (click)="toggleActivity(activity)"
+          >
+            <span class="chip-indicator" aria-hidden="true">{{
+              selected().has(activity) ? "✓" : ""
+            }}</span
+            >{{ activity }}
+          </button>
+        }
+      </div>
+    </div>
+    <div
+      class="day-tabs"
+      id="day-tabs"
+      [hidden]="view() === 'week'"
+      role="group"
+      aria-label="Día de la semana"
+    >
+      @for (name of days; track name; let i = $index) {
+        <button
+          [attr.data-day]="i"
+          [attr.aria-pressed]="day() === i"
+          [class.active]="day() === i"
+          (click)="day.set(i)"
+        >
+          <span class="day-full">{{ name }}</span
+          ><span class="day-short">{{ shortDays[i] }}</span>
+        </button>
+      }
+    </div>
+    <div
+      id="schedule-list"
+      aria-live="polite"
+      [class]="view() === 'week' ? 'weekly-scroll' : 'daily-view'"
+    >
+      @if (view() === "week") {
+        <div class="weekly-grid">
+          @for (column of week(); track column.day) {
+            <section class="week-day">
+              <div class="week-day-heading">
+                <strong>{{ column.name }}</strong
+                ><span
+                  >{{ column.sessions.length
+                  }}{{ column.sessions.length === 1 ? " clase" : " clases" }}</span
+                >
+              </div>
+              <div class="week-cards">
+                @for (session of column.sessions; track session) {
+                  <button
+                    appSessionCard
+                    [session]="session"
+                    [class]="'class-card tone-' + colors[session.activity]"
+                    [attr.aria-label]="
+                      session.activity +
+                      ' ' +
+                      column.name +
+                      ' a las ' +
+                      session.time +
+                      ', ver clase'
+                    "
+                    (click)="openSession(session, column.day)"
+                  ></button>
+                } @empty {
+                  <span class="rest-day">Sin clases</span>
+                }
+              </div>
+            </section>
+          }
+        </div>
+      } @else {
+        @let column = week()[day()];
+        @for (session of column.sessions; track session) {
+          <button
+            appSessionCard
+            [session]="session"
+            [class]="'class-card tone-' + colors[session.activity]"
+            [attr.aria-label]="
+              session.activity + ' ' + column.name + ' a las ' + session.time + ', ver clase'
+            "
+            (click)="openSession(session, column.day)"
+          ></button>
+        } @empty {
+          <div class="empty">
+            No hay clases para este día y filtro. Selecciona otro día o actividad.
+          </div>
+        }
+      }
+    </div>
+    <div class="schedule-footer">
+      <div id="schedule-legend" aria-label="Colores por actividad">
+        @for (activity of legend(); track activity) {
+          <span [class]="'legend tone-' + colors[activity]"><i></i>{{ activity }}</span>
+        }
+      </div>
+      <p class="note">Horarios de demostración · pendientes de confirmación.</p>
+    </div>
+  </div>
+  <div class="gym-hours" id="gym-hours">
+    <strong>Horario de sala fitness <span>(ejemplo)</span></strong
+    ><span>Lun–Vie 06:00–22:00</span><span>Sáb 08:00–14:00</span><span>Dom 09:00–13:00</span>
+  </div>
+</div>
